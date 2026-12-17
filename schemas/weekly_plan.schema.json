@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "weekly_plan.schema.json",
+  "title": "weekly_plan.json",
+  "description": "PLACEHOLDER: live state of the current week's 4-stage run, derived from the README. Replace with the schema your bots actually use.",
+  "type": "object",
+  "required": ["schema_version", "week_id", "stage"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "week_id": { "type": "string", "examples": ["2026-W51"] },
+    "stage": { "enum": ["specials", "pitch", "check_first", "cart", "finish", "follow_up", "done"] },
+    "specials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": { "enum": ["woolworths", "coles"] },
+          "item": { "type": "string" },
+          "category": { "enum": ["protein", "produce"] },
+          "price": { "type": "number" },
+          "unit_price": { "type": "string" }
+        }
+      }
+    },
+    "pitches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "meal_a": { "$ref": "#/$defs/meal" },
+          "meal_b": { "$ref": "#/$defs/meal" },
+          "freezer_clear": { "type": "boolean" }
+        }
+      }
+    },
+    "chosen_pitch": { "type": ["integer", "null"] },
+    "shopping_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient": { "type": "string" },
+          "need_qty": { "type": "number" },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "cart_result": {
+      "type": ["object", "null"],
+      "properties": {
+        "store": { "enum": ["woolworths", "coles"] },
+        "submitted": { "const": false },
+        "total": { "type": "number" },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ingredient": { "type": "string" },
+              "product": { "type": "string" },
+              "pack_size": { "type": "number" },
+              "pack_unit": { "type": "string" },
+              "packs": { "type": "integer" },
+              "price": { "type": "number" },
+              "per_100": {
+                "type": "object",
+                "properties": {
+                  "kcal": { "type": "number" },
+                  "protein_g": { "type": "number" },
+                  "carbs_g": { "type": "number" },
+                  "fat_g": { "type": "number" }
+                }
+              },
+              "flags": { "type": "array", "items": { "enum": ["allergen_match", "banned_match", "label_unreadable", "over_budget"] } }
+            }
+          }
+        }
+      }
+    },
+    "guide_paths": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "meal": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "creator": { "type": "string" },
+        "prep_minutes": { "type": "integer" },
+        "kcal_per_serve": { "type": "number" },
+        "protein_g_per_serve": { "type": "number" },
+        "est_cost": { "type": "number" },
+        "key_ingredients": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pantry.schema.json",
+  "title": "pantry.json",
+  "description": "PLACEHOLDER: draft derived from the README. Replace with the schema your bots actually use.",
+  "type": "object",
+  "required": ["schema_version", "items"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "quantity", "unit", "confidence"],
+        "properties": {
+          "name": { "type": "string" },
+          "quantity": { "type": "number" },
+          "unit": { "type": "string", "examples": ["g", "ml", "each", "tsp"] },
+          "confidence": { "enum": ["exact_pack", "estimated", "verify_before_cart"] },
+          "cooks_since_verified": { "type": "integer", "description": "After 3 on an estimated item, flag for Check First." },
+          "low_stock_threshold": { "type": "number" },
+          "use_by": { "type": ["string", "null"], "format": "date" },
+          "perishable": { "type": "boolean" },
+          "location": { "enum": ["pantry", "fridge", "freezer"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pantry_ledger.schema.json",
+  "title": "pantry_ledger.jsonl (one line)",
+  "description": "PLACEHOLDER: schema for ONE line of the append-only ledger. Replace with the format your bots actually use.",
+  "type": "object",
+  "required": ["ts", "item", "delta", "unit", "source"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "item": { "type": "string" },
+    "delta": { "type": "number", "description": "Positive = added, negative = used/removed." },
+    "unit": { "type": "string" },
+    "source": { "enum": ["cart", "receipt", "photo", "manual", "cook_deduction", "check_first", "follow_up"] },
+    "ref": { "type": ["string", "null"], "description": "Week id, receipt id, etc." },
+    "note": { "type": "string" }
+  }
+}

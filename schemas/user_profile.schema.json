@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "user_profile.schema.json",
+  "title": "user_profile.json",
+  "description": "PLACEHOLDER: draft derived from the README. Replace with the schema your bots actually use.",
+  "type": "object",
+  "required": ["schema_version", "location", "store", "schedule", "eating", "macro_targets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "location": {
+      "type": "object",
+      "properties": {
+        "suburb": { "type": "string" },
+        "postcode": { "type": "string" },
+        "country": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "store": {
+      "type": "object",
+      "properties": {
+        "choice": { "enum": ["woolworths", "coles"] },
+        "mode": { "enum": ["only", "either"] },
+        "fulfilment": { "enum": ["direct_to_boot", "pickup", "delivery"] }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "cook_day": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] },
+        "checkin_time": { "type": "string", "default": "08:15" }
+      }
+    },
+    "eating": {
+      "type": "object",
+      "properties": {
+        "meals_per_week": { "type": "integer", "default": 2 },
+        "serves_per_meal": { "type": "integer", "default": 3 },
+        "slots": { "type": "array", "items": { "type": "string" } },
+        "diet": { "enum": ["omnivore", "pescatarian", "vegetarian", "vegan", "halal", "kosher", "other"] },
+        "every_meal_has_meat_or_seafood": { "type": "boolean" },
+        "allergens": { "type": "array", "items": { "type": "string" } },
+        "banned_ingredients": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "macro_targets": {
+      "type": "object",
+      "properties": {
+        "kcal_per_serve": { "type": "number", "default": 650 },
+        "protein_g_per_serve": { "type": "number", "default": 40 },
+        "preset": { "enum": ["custom", "estimate", "gym"] }
+      }
+    },
+    "kitchen": {
+      "type": "object",
+      "properties": {
+        "appliances": { "type": "array", "items": { "type": "string" } },
+        "stove_burners": { "type": "integer" },
+        "biggest_pot_litres": { "type": "number" }
+      }
+    },
+    "toggles": {
+      "type": "object",
+      "properties": {
+        "household_split": { "type": "boolean", "default": false },
+        "weekly_budget_cap_aud": { "type": ["number", "null"], "default": null },
+        "food_tracker": { "enum": ["none", "cronometer"], "default": "none" },
+        "freezer_stash": { "type": "boolean", "default": true },
+        "keepers_and_ratings": { "type": "boolean", "default": true }
+      }
+    },
+    "linked_shopper_agent_id": { "type": ["string", "null"] }
+  }
+}

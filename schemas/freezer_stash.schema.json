@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "freezer_stash.schema.json",
+  "title": "freezer_stash.json",
+  "description": "PLACEHOLDER: draft derived from the README. Replace with the schema your bots actually use.",
+  "type": "object",
+  "properties": {
+    "schema_version": { "type": "string" },
+    "portions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["meal", "count", "frozen_on"],
+        "properties": {
+          "meal": { "type": "string" },
+          "count": { "type": "integer" },
+          "frozen_on": { "type": "string", "format": "date" },
+          "kcal_per_serve": { "type": "number" },
+          "protein_g_per_serve": { "type": "number" }
+        }
+      }
+    },
+    "freezer_clear_threshold": { "type": "integer", "description": "Portions on hand that trigger a freezer-clear pitch." }
+  }
+}
